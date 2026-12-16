@@ -39,6 +39,8 @@ Methods **never throw**. `code` is a stable `UPPER_SNAKE` identifier for program
 
 `getUsage()` → `Usage` (`applications`, `maxApplications`, `writesToday`, `maxWritesPerDay`). Any write can also fail with a limit code: `APPLICATION_LIMIT`, `RATE_LIMITED`, `DAILY_LIMIT`, `STORAGE_FULL` (see [LIMITS.md](LIMITS.md)). Sign-up can fail with `SIGNUPS_CLOSED`.
 
+`deleteAccount()` → `null`. Revokes Gmail access (when email sync is on), then calls `delete_my_account()` (migration 0014), which deletes the user from `auth.users`; every table cascades, so all of their data goes with it. Demo mode returns `UNAVAILABLE_IN_DEMO`.
+
 ## Resume
 
 | Method                        | Returns          | Error codes                                             |

@@ -354,6 +354,15 @@ export function createSupabaseApi(
       return invokeFunction<{ url: string }>(db, 'email-connect', { action: 'start' }, EMAIL_UNAVAILABLE)
     },
 
+    async deleteAccount() {
+      // Revoke Google access first so no Gmail token outlives the account.
+      if (options.emailSyncEnabled)
+        await invokeFunction<null>(db, 'email-connect', { action: 'disconnect' }, EMAIL_UNAVAILABLE)
+      const { error } = await db.rpc('delete_my_account')
+      if (error) return { data: null, error: toServiceError(error, 'DELETE_ACCOUNT_FAILED') }
+      return ok(null)
+    },
+
     async disconnectEmail() {
       return invokeFunction<null>(db, 'email-connect', { action: 'disconnect' }, EMAIL_UNAVAILABLE)
     },
