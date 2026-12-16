@@ -10,6 +10,7 @@ import { ApplicationForm } from './ApplicationForm'
 import { ResumePanel } from './ResumePanel'
 import { UsageMeter } from './UsageMeter'
 import { EmailSync } from './EmailSync'
+import { LegalLinks } from './Landing'
 
 type Tab = 'applications' | 'resume'
 
@@ -108,6 +109,7 @@ export function Tracker({ api, userEmail, onSignOut }: Props) {
           }}
         />
       )}
+      <LegalLinks />
     </div>
   )
 }
