@@ -196,6 +196,10 @@ export function createDemoApi(storage: Storage | null = safeLocalStorage()): Tra
       return fail('UNAVAILABLE_IN_DEMO', 'Reading job postings needs the Supabase backend. See docs/SETUP.md.')
     },
 
+    async deleteAccount() {
+      return fail('UNAVAILABLE_IN_DEMO', "Demo mode has no account. Clear this browser's site data to remove it.")
+    },
+
     emailSyncEnabled: false,
     getEmailConnection: async () => ok(null),
     startEmailConnect: async () => EMAIL_UNAVAILABLE,

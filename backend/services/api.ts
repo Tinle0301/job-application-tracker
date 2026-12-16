@@ -37,6 +37,8 @@ export interface TrackerApi {
   analyzeFit(applicationId: string): Promise<Result<FitAnalysis>>
   /** Reads an application's posting link now and saves the text as its job description (no AI). */
   readJobDescription(applicationId: string): Promise<Result<string>>
+  /** Permanently deletes the signed-in user's account and all of their data. */
+  deleteAccount(): Promise<Result<null>>
 
   /** True only when the email edge functions are deployed (VITE_ENABLE_EMAIL_SYNC=true). */
   readonly emailSyncEnabled: boolean
