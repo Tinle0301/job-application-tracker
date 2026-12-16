@@ -10,6 +10,7 @@ import { ApplicationForm } from './ApplicationForm'
 import { ResumePanel } from './ResumePanel'
 import { UsageMeter } from './UsageMeter'
 import { EmailSync } from './EmailSync'
+import { DeleteAccount } from './DeleteAccount'
 
 type Tab = 'applications' | 'resume'
 
@@ -107,6 +108,12 @@ export function Tracker({ api, userEmail, onSignOut }: Props) {
             if (saved) setEditing(null)
           }}
         />
+      )}
+
+      {onSignOut && api.mode === 'supabase' && (
+        <footer className="border-t border-stone-200 pt-4">
+          <DeleteAccount api={api} onDeleted={onSignOut} />
+        </footer>
       )}
     </div>
   )
