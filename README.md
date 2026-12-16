@@ -112,4 +112,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
+All rights reserved. See [LICENSE](LICENSE).
