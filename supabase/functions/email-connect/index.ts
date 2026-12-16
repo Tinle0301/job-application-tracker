@@ -22,7 +22,7 @@ import {
   type GoogleOAuth,
 } from '../_shared/gmail.ts'
 import { fail, ok, preflight } from '../_shared/http.ts'
-import { adminClient, currentUser, userClient } from '../_shared/supabase.ts'
+import { adminClient, currentUser, emailSyncInvited, userClient } from '../_shared/supabase.ts'
 
 function config(): { oauth: GoogleOAuth; key: string; appUrl: string } | null {
   const clientId = Deno.env.get('GOOGLE_CLIENT_ID')
@@ -157,6 +157,8 @@ Deno.serve(async (req) => {
   }
 
   if (body.action === 'start') {
+    if (!(await emailSyncInvited(userClient(req))))
+      return fail(403, 'EMAIL_SYNC_INVITE_ONLY', "Email sync isn't open to everyone yet.")
     return ok({ url: authUrl(cfg.oauth, await signState(cfg.key, userId)) })
   }
 

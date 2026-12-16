@@ -11,6 +11,8 @@ Anything the tracker adds or changes can be opened (to read the email) and fixed
 
 Off until enabled: the panel only appears when the build has `VITE_ENABLE_EMAIL_SYNC=true`.
 
+**Invite list.** Until Google verifies the app for the Gmail read scope, only Google test users can connect. Set `VITE_EMAIL_SYNC_USERS` (Vercel) and `EMAIL_SYNC_USERS` (`supabase secrets set`) to the same comma-separated emails; everyone else never sees the panel, and the server refuses to start a connection for them (`EMAIL_SYNC_INVITE_ONLY`). Leave both empty to open sync to everyone.
+
 ## How it works
 
 1. **Connect.** The app asks `email-connect` for Google's consent URL and sends the user there. Google asks for one permission: _read your email_ (`gmail.readonly`; the app can never send, delete or change mail). Google redirects back to `email-connect`, which exchanges the code for a refresh token, encrypts it (AES-GCM, key in the `EMAIL_TOKEN_KEY` secret) and stores it in `email_connections`. Users have no grants on that table; the browser only ever sees the address and the last check time (`my_email_connection()`).
