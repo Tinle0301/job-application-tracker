@@ -24,6 +24,9 @@ describe('toAuthError', () => {
     [{ status: 429 }, 'RATE_LIMITED'],
     [{ code: 'unexpected_failure', message: 'Database error saving new user' }, 'SIGNUPS_CLOSED'],
     [{ message: 'db exploded at row 7' }, 'AUTH_FAILED'],
+    [{ name: 'AuthRetryableFetchError', message: 'Failed to fetch', status: 0 }, 'SERVER_UNAVAILABLE'],
+    [{ message: 'Failed to fetch' }, 'SERVER_UNAVAILABLE'],
+    [{ status: 503 }, 'SERVER_UNAVAILABLE'],
   ])('%o → %s', (err, code) => expect(toAuthError(err).code).toBe(code))
 
   it('never echoes unknown raw messages', () => {

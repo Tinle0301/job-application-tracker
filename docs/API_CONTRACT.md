@@ -37,7 +37,7 @@ Methods **never throw**. `code` is a stable `UPPER_SNAKE` identifier for program
 
 ## Usage
 
-`getUsage()` → `Usage` (`applications`, `maxApplications`, `writesToday`, `maxWritesPerDay`). Any write can also fail with a limit code: `APPLICATION_LIMIT`, `RATE_LIMITED`, `DAILY_LIMIT`, `STORAGE_FULL` (see [LIMITS.md](LIMITS.md)). Sign-up can fail with `SIGNUPS_CLOSED`.
+`getUsage()` → `Usage` (`applications`, `maxApplications`, `writesToday`, `maxWritesPerDay`). Any write can also fail with a limit code: `APPLICATION_LIMIT`, `RATE_LIMITED`, `DAILY_LIMIT`, `STORAGE_FULL` (see [LIMITS.md](LIMITS.md)). Sign-up can fail with `SIGNUPS_CLOSED`. Any call returns `SERVER_UNAVAILABLE` when the backend can't be reached (offline, or the Supabase project is paused).
 
 ## Resume
 
