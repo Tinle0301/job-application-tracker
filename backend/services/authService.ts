@@ -4,7 +4,7 @@
 // own applications (backend/tests/rls_check.sql).
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Result, ServiceError } from '../models/types'
-import { fail, ok } from './result'
+import { SERVER_DOWN, fail, isServerDown, ok } from './result'
 
 export const MIN_PASSWORD_LENGTH = 8
 
@@ -18,7 +18,9 @@ export function validateCredentials(email: string, password: string): ServiceErr
 }
 
 /** Supabase Auth error → stable code + friendly message (never echo raw errors). */
-export function toAuthError(e: { code?: string; message?: string; status?: number } | null | undefined): ServiceError {
+export function toAuthError(
+  e: { code?: string; message?: string; status?: number; name?: string } | null | undefined,
+): ServiceError {
   const code = e?.code ?? ''
   const msg = (e?.message ?? '').toLowerCase()
   if (code === 'invalid_credentials' || msg.includes('invalid login credentials'))
@@ -35,6 +37,7 @@ export function toAuthError(e: { code?: string; message?: string; status?: numbe
     return { code: 'SAME_PASSWORD', message: 'Choose a different password from your current one.' }
   if (code.includes('rate_limit') || e?.status === 429)
     return { code: 'RATE_LIMITED', message: 'Too many attempts. Please wait a minute and try again.' }
+  if (isServerDown(e)) return SERVER_DOWN
   return { code: 'AUTH_FAILED', message: 'Something went wrong. Please try again.' }
 }
 

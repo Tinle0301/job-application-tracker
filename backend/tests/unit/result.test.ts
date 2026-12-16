@@ -17,3 +17,16 @@ describe('fromDbError', () => {
     })
   })
 })
+
+describe('server down', () => {
+  it('says the server is unreachable instead of a generic error', () => {
+    expect(toServiceError({ message: 'TypeError: Failed to fetch', code: '' }, 'LOAD_FAILED').code).toBe(
+      'SERVER_UNAVAILABLE',
+    )
+    expect(toServiceError({ message: 'Load failed' }, 'SAVE_FAILED').message).toContain("Can't reach the server")
+  })
+
+  it('keeps database limit messages', () => {
+    expect(toServiceError({ message: 'RATE_LIMITED: Slow down.' }).code).toBe('RATE_LIMITED')
+  })
+})
