@@ -11,6 +11,7 @@ import { ResumePanel } from './ResumePanel'
 import { UsageMeter } from './UsageMeter'
 import { EmailSync } from './EmailSync'
 import { DeleteAccount } from './DeleteAccount'
+import { LegalLinks } from './Landing'
 
 type Tab = 'applications' | 'resume'
 
@@ -110,11 +111,10 @@ export function Tracker({ api, userEmail, onSignOut }: Props) {
         />
       )}
 
-      {onSignOut && api.mode === 'supabase' && (
-        <footer className="border-t border-stone-200 pt-4">
-          <DeleteAccount api={api} onDeleted={onSignOut} />
-        </footer>
-      )}
+      <footer className="flex flex-wrap items-start justify-between gap-4 border-t border-stone-200 pt-4">
+        {onSignOut && api.mode === 'supabase' ? <DeleteAccount api={api} onDeleted={onSignOut} /> : <span />}
+        <LegalLinks />
+      </footer>
     </div>
   )
 }
