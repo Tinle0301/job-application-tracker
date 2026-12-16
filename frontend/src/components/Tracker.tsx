@@ -12,6 +12,7 @@ import { UsageMeter } from './UsageMeter'
 import { EmailSync } from './EmailSync'
 import { DeleteAccount } from './DeleteAccount'
 import { LegalLinks } from './Landing'
+import { InstallApp } from './InstallApp'
 
 type Tab = 'applications' | 'resume'
 
@@ -39,14 +40,17 @@ export function Tracker({ api, userEmail, onSignOut }: Props) {
             {api.mode === 'demo' ? 'Demo mode: data is saved in this browser.' : `Signed in as ${userEmail}`}
           </p>
         </div>
-        {onSignOut && (
-          <button
-            onClick={onSignOut}
-            className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100"
-          >
-            Sign out
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <InstallApp />
+          {onSignOut && (
+            <button
+              onClick={onSignOut}
+              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100"
+            >
+              Sign out
+            </button>
+          )}
+        </div>
       </header>
 
       {api.aiEnabled && (
