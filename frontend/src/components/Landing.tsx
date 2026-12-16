@@ -1,4 +1,5 @@
 // Landing.tsx — what signed-out visitors (mostly students) see beside the sign-in form.
+import { InstallApp } from './InstallApp'
 
 const aiEnabled = import.meta.env.VITE_ENABLE_AI === 'true'
 
@@ -57,6 +58,8 @@ export function Landing() {
         <span className="font-semibold text-stone-800">Coming soon:</span> automatic updates from your inbox when a
         company confirms, invites you to an interview or replies.
       </p>
+
+      <InstallApp />
 
       <p className="text-xs text-stone-500">Your applications are private to your account. Delete it any time.</p>
     </section>
