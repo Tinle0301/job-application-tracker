@@ -17,6 +17,21 @@ export async function currentUser(db: SupabaseClient): Promise<string | null> {
   return data.user?.id ?? null
 }
 
+/**
+ * Gmail sync can be limited to invited emails (EMAIL_SYNC_USERS, comma-separated)
+ * until Google verifies the app. Unset or empty means everyone.
+ */
+export async function emailSyncInvited(db: SupabaseClient): Promise<boolean> {
+  const list = (Deno.env.get('EMAIL_SYNC_USERS') ?? '')
+    .split(/[\s,;]+/)
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean)
+  if (list.length === 0) return true
+  const { data } = await db.auth.getUser()
+  const email = data.user?.email?.trim().toLowerCase()
+  return !!email && list.includes(email)
+}
+
 export async function overQuota(db: SupabaseClient): Promise<boolean> {
   const { data, error } = await db.rpc('ai_calls_today')
   if (error) return false
