@@ -12,6 +12,7 @@ import { UsageMeter } from './UsageMeter'
 import { EmailSync } from './EmailSync'
 import { DeleteAccount } from './DeleteAccount'
 import { LegalLinks } from './Landing'
+import { ShareApp } from './ShareApp'
 import { InstallApp } from './InstallApp'
 
 type Tab = 'applications' | 'resume'
@@ -114,6 +115,8 @@ export function Tracker({ api, userEmail, onSignOut }: Props) {
           }}
         />
       )}
+
+      <ShareApp />
 
       <footer className="flex flex-wrap items-start justify-between gap-4 border-t border-stone-200 pt-4">
         {onSignOut && api.mode === 'supabase' ? <DeleteAccount api={api} onDeleted={onSignOut} /> : <span />}
