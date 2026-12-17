@@ -1,7 +1,7 @@
 -- 0004_ai.sql — resumes and AI fit analyses
 --
 -- AI calls happen in Supabase Edge Functions (supabase/functions/), which
--- hold the Anthropic API key. Results are stored here so the frontend can
+-- hold the Gemini API key. Results are stored here so the frontend can
 -- show them later without paying for the call again.
 
 create table resumes (
